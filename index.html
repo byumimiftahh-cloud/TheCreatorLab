@@ -7,14 +7,14 @@
 <meta name="description" content="The Creator Lab by.umimiftahh: a content system for creators. Plan, script, design and track your content in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@300;400;500&family=Saira+Condensed:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;1,500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#171519; --blush:#EBCBD8; --ivory:#F7F3F4; --rose:#A88C98;
   --night:#0b0910; --lilac:#c9b6f2; --champ:#ecd9b0; --aqua:#b5e6ee;
   --glass:rgba(255,255,255,.055); --glass-2:rgba(255,255,255,.09); --gline:rgba(255,255,255,.14);
   --txt:#f6f0f4; --mut:rgba(246,240,244,.62);
-  --head:'Saira Semi Condensed',system-ui,sans-serif; --fairy:'Cormorant Garamond',Georgia,serif; --tech:'Saira Condensed',system-ui,sans-serif; --sans:'Outfit',system-ui,sans-serif;
+  --head:'DM Sans',system-ui,sans-serif; --fairy:'DM Sans',system-ui,sans-serif; --tech:'DM Sans',system-ui,sans-serif; --sans:'DM Sans',system-ui,sans-serif;
   --iri:linear-gradient(100deg,#EBCBD8 0%,#c9b6f2 35%,#b5e6ee 65%,#ecd9b0 100%);
   --r:24px;
 }
@@ -121,6 +121,45 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 footer .logo{color:var(--txt);font-size:20px}
 .reveal{opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .9s ease,transform .9s ease,filter .9s ease}
 .reveal.in{opacity:1;transform:none;filter:none}
+
+/* centered layout (owner, 20 Dec) */
+.sec-head,.first .sec-head{margin-inline:auto;text-align:center}
+.lead{margin-inline:auto}
+.first .ctas{justify-content:center}
+.notice{margin-inline:auto;text-align:center}
+.notice.under{justify-content:center;max-width:760px;margin-inline:auto}
+.fc,.step{text-align:center}
+.fc::after{right:50%;margin-right:-80px}
+.plan{text-align:center;align-items:center}
+.plan ul{justify-items:center}
+.plan li{padding-left:0}
+.plan li::before{position:static;margin-right:8px}
+.plan .btn{align-self:stretch}
+.was{justify-content:center}
+.badge{right:50%;transform:translateX(50%);white-space:nowrap}
+.faq{margin-inline:auto}
+summary{text-align:left}
+footer .wrap{justify-content:center;text-align:center;flex-direction:column;align-items:center;gap:6px}
+.fine{margin-inline:auto;text-align:center}
+
+/* readable fonts (owner, 20 Dec): DM Sans everywhere on the page; logo stays the brand serif */
+body{font-weight:400}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.12}
+h1{font-size:clamp(38px,5.6vw,70px)}
+h2{font-size:clamp(28px,3.8vw,46px)}
+em{font-style:normal;font-weight:600;font-size:1em}
+.lead,.fc p,.step p,details p,.plan ul,.notice{color:rgba(246,240,244,.78)}
+.eyebrow{font-weight:600;font-size:13px;letter-spacing:.12em}
+.btn{font-weight:600;font-size:15px;letter-spacing:.01em;text-transform:none}
+.top nav{font-size:14px;letter-spacing:0;text-transform:none;font-weight:500}
+.top .btn{font-size:14px}
+.logo,footer .logo{font-family:'Playfair Display',Georgia,serif;font-style:normal;font-weight:500}
+.plan h3{font-style:normal;font-weight:600;font-size:24px}
+.plan .tag,.badge,.was span,.live{letter-spacing:.06em}
+.amt{font-weight:600}
+.was s{font-weight:500}
+summary{font-weight:600;font-size:17px}
+.marquee div{font-weight:600;font-size:16px;letter-spacing:.08em}
 @media (max-width:960px){.feat,.plans{grid-template-columns:1fr 1fr}.top nav{display:none}}
 @media (max-width:720px){
   .feat,.plans,.steps{grid-template-columns:1fr}
