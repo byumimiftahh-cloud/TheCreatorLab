@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Creator Lab · by.umimiftahh</title>
+<meta name="description" content="The Creator Lab by.umimiftahh: a content system for creators. Plan, script, design and track your content in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@300;400;500&family=Saira+Condensed:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171519; --blush:#EBCBD8; --ivory:#F7F3F4; --rose:#A88C98;
+  --night:#0b0910; --lilac:#c9b6f2; --champ:#ecd9b0; --aqua:#b5e6ee;
+  --glass:rgba(255,255,255,.055); --glass-2:rgba(255,255,255,.09); --gline:rgba(255,255,255,.14);
+  --txt:#f6f0f4; --mut:rgba(246,240,244,.62);
+  --head:'Saira Semi Condensed',system-ui,sans-serif; --fairy:'Cormorant Garamond',Georgia,serif; --tech:'Saira Condensed',system-ui,sans-serif; --sans:'Outfit',system-ui,sans-serif;
+  --iri:linear-gradient(100deg,#EBCBD8 0%,#c9b6f2 35%,#b5e6ee 65%,#ecd9b0 100%);
+  --r:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;background:var(--night);color:var(--txt);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;animation:float 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:55vw;height:55vw;left:-15vw;top:-20vw;background:#7d4f74}
+.aurora i:nth-child(2){width:45vw;height:45vw;right:-12vw;top:10vh;background:#4b3d8a;animation-duration:28s}
+.aurora i:nth-child(3){width:40vw;height:40vw;left:30vw;bottom:-25vw;background:#2e6a78;opacity:.28;animation-duration:32s}
+@keyframes float{to{transform:translate(6vw,8vh) scale(1.12)}}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.eyebrow{font-family:var(--tech);font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:13px;color:var(--blush);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"✦";letter-spacing:0;font-size:12px;background:var(--iri);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3{font-family:var(--head);font-weight:300;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(42px,6.4vw,84px)}
+h2{font-size:clamp(32px,4.4vw,56px)}
+h3{font-size:22px;font-weight:400;letter-spacing:0}
+em{font-family:var(--fairy);font-style:italic;font-weight:500;font-size:1.06em;letter-spacing:0;background:var(--iri);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:iri 8s linear infinite;padding-right:.08em}
+@keyframes iri{to{background-position:200% 0}}
+.lead{font-size:clamp(16px,1.5vw,18px);color:var(--mut);max-width:600px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 28px;font-family:var(--tech);font-weight:600;font-size:16px;letter-spacing:.1em;text-transform:uppercase;transition:transform .3s,box-shadow .3s,background .3s;cursor:pointer;border:1px solid transparent;white-space:nowrap;position:relative}
+.btn-dark,.btn-blush{background:var(--iri);background-size:200% 100%;color:#1a1420;box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 10px 40px -10px rgba(201,182,242,.7);animation:iri 8s linear infinite}
+.btn-dark:hover,.btn-blush:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 16px 50px -10px rgba(235,203,216,.9)}
+.btn-line{background:var(--glass);border-color:var(--gline);color:var(--txt);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn-line:hover{background:var(--glass-2);border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
+header.top{position:sticky;top:0;z-index:50;padding:14px 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:20px;padding:0 10px 0 24px;border-radius:999px;background:rgba(20,16,26,.5);border:1px solid var(--gline);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.logo{font-family:var(--fairy);font-size:25px;font-style:italic;font-weight:500}
+.logo span{color:var(--blush)}
+.top nav{display:flex;gap:30px;font-family:var(--tech);font-weight:500;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.top nav a:hover{color:var(--txt)}
+.top .btn{padding:10px 22px;font-size:14px}
+section{padding:clamp(70px,9vw,120px) 0;position:relative}
+.sec-head{max-width:760px;margin-bottom:50px}
+.sec-head h2{margin:16px 0 18px}
+.first{padding-top:clamp(40px,6vw,80px)}
+.first .sec-head{max-width:900px;margin-bottom:28px}
+.first h1{margin:16px 0 18px}
+.first .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+/* text that is drawn by CSS so it can't be selected or copied */
+.nocopy{user-select:none;-webkit-user-select:none}
+.nocopy::before{content:attr(data-t)}
+.notice{font-size:14px;color:var(--mut);max-width:760px;margin:0 0 20px;padding:12px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--gline);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.notice.under{margin:20px 0 0;max-width:none;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.device{border-radius:26px;background:rgba(14,11,18,.55);border:1px solid var(--gline);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 6px rgba(255,255,255,.03),0 50px 120px -40px rgba(201,182,242,.45);overflow:hidden;position:relative}
+.device::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:var(--iri);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none;z-index:9}
+.device-bar{display:flex;align-items:center;gap:14px;padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.08);font-size:12px;color:var(--mut);background:#0d0b10}
+.dots{display:flex;gap:6px}.dots span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.16)}
+.url{flex:1;background:rgba(255,255,255,.05);border-radius:8px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.live{display:inline-flex;align-items:center;gap:7px;font-family:var(--tech);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--blush)}
+.live i{width:7px;height:7px;border-radius:50%;background:#9ff0c4;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(159,240,196,.6)}70%{box-shadow:0 0 0 8px rgba(159,240,196,0)}100%{box-shadow:0 0 0 0 rgba(159,240,196,0)}}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fc{border-radius:var(--r);padding:30px;transition:transform .4s,box-shadow .4s,border-color .4s;background:var(--glass);border:1px solid var(--gline);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15);position:relative;overflow:hidden}
+.fc::after{content:"";position:absolute;width:160px;height:160px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(circle,rgba(235,203,216,.35),transparent 70%);transition:transform .5s}
+.fc:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 60px -30px rgba(201,182,242,.6)}
+.fc:hover::after{transform:scale(1.5)}
+.fc h3{margin:0 0 10px}
+.fc p{font-size:15px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{padding:30px;border-radius:var(--r);background:var(--glass);border:1px solid var(--gline);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.step h3{margin:0 0 8px}
+.step p{color:var(--mut);font-size:15px}
+.price-sec{background:radial-gradient(ellipse at 50% 30%,rgba(201,182,242,.12),transparent 60%)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{border-radius:28px;padding:34px 30px;display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--gline);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15);position:relative}
+.plan.hl{background:linear-gradient(160deg,rgba(235,203,216,.16),rgba(201,182,242,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 40px 90px -40px rgba(235,203,216,.6)}
+.plan.hl::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:var(--iri);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.plan .tag{font-family:var(--tech);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--blush)}
+.plan h3{margin:8px 0 18px;font-family:var(--fairy);font-style:italic;font-size:32px;font-weight:500}
+.was{display:flex;align-items:center;gap:10px;margin-bottom:6px;min-height:26px}
+.was s{font-family:var(--head);font-size:22px;color:var(--mut);text-decoration-color:var(--blush);text-decoration-thickness:2px}
+.was span{font-family:var(--tech);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:rgba(235,203,216,.15);border:1px solid rgba(235,203,216,.35);color:var(--blush)}
+.amt{font-family:var(--head);font-weight:300;font-size:60px;line-height:1}
+.amt small{font-family:var(--sans);font-size:15px;color:var(--mut)}
+.plan ul{list-style:none;margin:24px 0 30px;display:grid;gap:10px;font-size:14px;color:var(--mut);flex:1}
+.plan li{padding-left:22px;position:relative}
+.plan li::before{content:"✦";position:absolute;left:0;top:0;font-size:11px;color:var(--champ)}
+.plan .btn{justify-content:center}
+.badge{position:absolute;top:-13px;right:24px;background:var(--iri);color:#1a1420;font-family:var(--tech);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:5px 12px;border-radius:999px;z-index:1}
+.fine{margin-top:26px;font-size:13px;color:var(--mut);max-width:780px}
+.faq{max-width:840px;display:grid;gap:12px}
+details{border-radius:20px;padding:20px 24px;background:var(--glass);border:1px solid var(--gline);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .3s}
+details[open]{background:var(--glass-2)}
+summary{cursor:pointer;list-style:none;font-family:var(--head);font-weight:400;font-size:19px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"✦";color:var(--champ);transition:transform .4s}
+details[open] summary::after{transform:rotate(135deg)}
+details p{margin-top:12px;color:var(--mut);font-size:15px}
+.marquee{border-block:1px solid var(--gline);overflow:hidden;padding:18px 0;background:rgba(255,255,255,.02)}
+.marquee div{display:flex;gap:44px;width:max-content;animation:mq 45s linear infinite;font-family:var(--tech);font-weight:500;font-size:20px;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.marquee div span:nth-child(even){color:var(--champ)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cta-end{text-align:center}
+.cta-end .wrap{padding:clamp(50px,7vw,90px) 24px;border-radius:36px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid var(--gline);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 50px 120px -50px rgba(201,182,242,.6)}
+.cta-end h2{max-width:760px;margin:18px auto 22px}
+.cta-end p{color:var(--mut);margin-bottom:30px}
+footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--gline);padding-top:26px}
+footer .logo{color:var(--txt);font-size:20px}
+.reveal{opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .9s ease,transform .9s ease,filter .9s ease}
+.reveal.in{opacity:1;transform:none;filter:none}
+@media (max-width:960px){.feat,.plans{grid-template-columns:1fr 1fr}.top nav{display:none}}
+@media (max-width:720px){
+  .feat,.plans,.steps{grid-template-columns:1fr}
+  header.top{padding:10px 0}
+  .top .wrap{padding:0 8px 0 18px;height:56px;width:calc(100% - 20px)}
+  .logo{font-size:21px}
+  .top .btn{padding:9px 16px;font-size:13px}
+  .device-bar .url{display:none}
+  .live{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.reveal{opacity:1;transform:none;filter:none}}
+/* ===== Demo app: styled after The Creator Lab, written fresh for this page ===== */
+.app{--bg:#09090b;--ac:#f3b9c9;--neon:#ff6fae;--tx:#f5eef1;--onac:#1a1014;
+  --mu:color-mix(in srgb,var(--tx) 58%,var(--bg));--fa:color-mix(in srgb,var(--tx) 38%,var(--bg));
+  --ln:color-mix(in srgb,var(--tx) 10%,transparent);--ln2:color-mix(in srgb,var(--tx) 16%,transparent);
+  --gl:color-mix(in srgb,var(--tx) 4%,transparent);--gl2:color-mix(in srgb,var(--tx) 7%,transparent);
+  --acs:color-mix(in srgb,var(--ac) 14%,transparent);--acl:color-mix(in srgb,var(--ac) 38%,transparent);
+  position:relative;display:grid;grid-template-columns:250px 1fr;height:720px;background:var(--bg);color:var(--tx);font-family:'Outfit',system-ui,sans-serif;font-weight:300;font-size:14px;line-height:1.5;text-align:left;overflow:hidden}
+.app[data-pal="champagne"]{--ac:#f2cf9a;--neon:#ffb35c}
+.app[data-pal="sage"]{--ac:#a9dcb8;--neon:#5fe39a}
+.app[data-pal="ocean"]{--ac:#9cc9f5;--neon:#4aa8ff}
+.app[data-pal="lavender"]{--ac:#cbb6f7;--neon:#a77bff}
+.app[data-pal="porcelain"]{--bg:#f6f2f3;--tx:#1d171a;--ac:#e57fa3;--neon:#e0457e;--onac:#fff}
+.app *{box-sizing:border-box}
+.app button,.app input,.app textarea,.app select{font:inherit;color:inherit}
+:where(.app button){cursor:pointer;background:none;border:0}
+.app svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.a-glit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.a-grid{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:56px 56px;opacity:.25;-webkit-mask:radial-gradient(ellipse at 70% 0%,#000,transparent 65%);mask:radial-gradient(ellipse at 70% 0%,#000,transparent 65%)}
+.a-side{position:relative;z-index:3;border-right:1px solid var(--ln);background:color-mix(in srgb,var(--bg) 88%,transparent);padding:20px 14px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column}
+.a-who{display:flex;gap:12px;align-items:center;padding:4px 8px 18px;border-bottom:1px solid var(--ln);margin-bottom:12px}
+.a-av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:radial-gradient(circle at 30% 30%,var(--gl2),var(--bg));border:1px solid var(--ln2);box-shadow:0 0 0 3px var(--acs);flex:none}
+.a-who b{display:block;font-weight:400;font-size:16px}
+.a-who small{display:block;font-size:11.5px;color:var(--mu)}
+.a-grp{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fa);padding:16px 12px 8px}
+.a-nav button{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:12px;font-size:14.5px;color:var(--mu);transition:background .2s,color .2s}
+.a-nav button:hover{background:var(--gl);color:var(--tx)}
+.a-nav button.on{background:var(--gl2);color:var(--tx)}
+.a-nav button.on::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.a-nav .cnt{margin-left:auto;font-size:11px;color:var(--fa)}
+.a-copy{margin-top:auto;padding:18px 12px 0;font-size:10.5px;color:var(--fa)}
+.a-main{position:relative;z-index:1;overflow-y:auto;overflow-x:hidden;padding:30px 34px 40px;scrollbar-width:thin;scrollbar-color:var(--ln2) transparent}
+.a-menu{display:none}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.ph .eb{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ac)}
+.ph h4{font-family:'Outfit',sans-serif;font-weight:300;font-size:28px;line-height:1.2;margin:2px 0 4px}
+.ph p{color:var(--mu);font-size:14px;max-width:600px}
+.pb{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:var(--ac);color:var(--onac) !important;font-weight:400;font-size:14px;box-shadow:0 10px 30px -10px var(--ac);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.pb:hover{transform:translateY(-1px);box-shadow:0 14px 36px -8px var(--ac)}
+.gb{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1px solid var(--ln2) !important;background:var(--gl) !important;font-size:14px;white-space:nowrap;transition:background .2s}
+.gb:hover{background:var(--gl2) !important}
+.tb{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;font-size:13px;color:var(--mu)}
+.tb:hover{background:var(--gl2);color:var(--tx)}
+.cd{position:relative;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--ln);border-radius:18px;padding:20px;backdrop-filter:blur(6px);transition:transform .3s,box-shadow .3s,border-color .3s}
+.cd.lift:hover{transform:translateY(-3px);border-color:var(--ln2);box-shadow:0 18px 40px -24px var(--ac)}
+.ct{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:400;margin-bottom:14px}
+.ct svg{color:var(--ac)}
+.ct .r{margin-left:auto;font-size:12px;color:var(--fa);font-weight:300}
+.mu{color:var(--mu)}.fa{color:var(--fa);font-size:12px}
+.gr{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.mb{margin-bottom:16px}
+.inp{width:100%;background:color-mix(in srgb,var(--bg) 60%,transparent);border:1px solid var(--ln2);border-radius:12px;padding:10px 14px;outline:none;font-size:14px;transition:border-color .2s,box-shadow .2s}
+.inp:focus{border-color:var(--acl);box-shadow:0 0 0 3px var(--acs)}
+textarea.inp{resize:none;line-height:1.55}
+.lbl{display:block;font-size:12px;color:var(--mu);margin:0 0 6px}
+.fld{margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--ln2) !important;font-size:13px;color:var(--mu);margin:0 6px 6px 0;transition:.2s}
+.chip.on{background:var(--ac) !important;border-color:var(--ac) !important;color:var(--onac)}
+.chip:hover{color:var(--tx)}.chip.on:hover{color:var(--onac)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--ln2);font-size:11px;color:var(--mu);margin:0 4px 4px 0}
+/* chat box */
+.chat{position:relative;border:1px solid var(--ln2);border-radius:20px;background:color-mix(in srgb,var(--bg) 75%,transparent);padding:16px 18px 12px;margin-bottom:16px;box-shadow:0 20px 60px -30px var(--ac)}
+.chat textarea{width:100%;border:0;background:none;outline:none;resize:none;height:52px;font-size:15px}
+.chat textarea::placeholder,.inp::placeholder{color:var(--fa)}
+.chat .row{display:flex;align-items:center;gap:8px}
+.chat .row .sp{flex:1}
+.ib{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln2) !important;color:var(--mu)}
+.ib.go{background:var(--ac) !important;border-color:var(--ac) !important;color:var(--onac);box-shadow:0 0 18px -4px var(--ac)}
+.ib.rec{border-color:var(--neon) !important;color:var(--neon);animation:recp 1.2s infinite}
+@keyframes recp{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--neon) 25%,transparent)}}
+.chat .hint{font-size:11.5px;color:var(--fa);margin-top:8px;display:flex;align-items:center;gap:6px}
+.chat .hint::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.res{border:1px solid var(--acl);background:var(--acs);border-radius:16px;padding:16px 18px;margin-bottom:16px;animation:fin .4s ease}
+.res b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin:10px 0 4px;font-weight:400}
+.res b:first-child{margin-top:0}
+.res ol{padding-left:18px}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}}
+/* home */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.tile{position:relative;text-align:left;display:flex;gap:12px;align-items:center;padding:14px 14px 14px 18px;border:1px solid var(--ln);border-radius:16px;background:color-mix(in srgb,var(--bg) 70%,transparent);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.tile::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--ac)}
+.tile:hover{transform:translateY(-3px);box-shadow:0 16px 34px -22px var(--ac)}
+.tile .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--ln2);color:var(--ac);flex:none;background:var(--gl)}
+.tile small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.tile .tt{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .ts{font-size:11.5px;color:var(--fa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile>div{min-width:0}
+.hero{position:relative;border:1px solid var(--ln);border-radius:22px;padding:30px 30px 26px;text-align:center;overflow:hidden;margin-bottom:16px;background:radial-gradient(ellipse at 50% 120%,var(--acs),transparent 60%),color-mix(in srgb,var(--bg) 60%,transparent);transition:transform .3s,box-shadow .3s}
+.hero:hover{box-shadow:0 22px 50px -30px var(--ac)}
+.hero::before{content:"";position:absolute;left:10%;right:10%;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--ac),transparent)}
+.hero>*:not(.lily){position:relative;z-index:1}
+.hero .clk{font-weight:200;font-size:46px;letter-spacing:.04em;line-height:1;font-variant-numeric:tabular-nums}
+.hero .dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:8px 0 14px}
+.hero h5{font-weight:300;font-size:34px;line-height:1.15}
+.hero h5 span{color:var(--ac)}
+.hero .sub{color:var(--mu);max-width:480px;margin:10px auto 20px}
+.hero .chat{max-width:640px;margin:0 auto 18px;text-align:left}
+.hero .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero .photo{position:absolute;right:14px;top:14px;z-index:2}
+.lily{position:absolute;bottom:-10px;width:200px;height:300px;opacity:.75;pointer-events:none;z-index:0;animation:sway 7s ease-in-out infinite;transform-origin:bottom center}
+.lily.l{left:10px}.lily.r{right:10px;transform:scaleX(-1);animation-name:sway2}
+@keyframes sway{50%{transform:rotate(2deg)}}
+@keyframes sway2{50%{transform:scaleX(-1) rotate(2deg)}}
+.lily svg{width:100%;height:100%;stroke:none}
+.stat .n{font-weight:200;font-size:36px;line-height:1.1}
+.stat .ct{font-size:13px;color:var(--mu);font-weight:300}
+/* calendar */
+.cclock{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.ring{position:relative;width:170px;height:170px;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .tr{stroke:var(--ln2);stroke-width:2}
+.ring .br{stroke:var(--ac);stroke-width:3;transition:stroke-dashoffset .9s linear;filter:drop-shadow(0 0 6px var(--ac))}
+.ring b{font-weight:200;font-size:30px;font-variant-numeric:tabular-nums}
+.ring small{position:absolute;top:62%;font-size:10px;letter-spacing:.14em;color:var(--mu);text-transform:uppercase}
+.bar{height:4px;border-radius:4px;background:var(--ln2);overflow:hidden;width:150px;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--neon),var(--ac))}
+.mon{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.mon .dh{font-size:10.5px;letter-spacing:.14em;color:var(--fa);text-align:center;padding-bottom:4px}
+.mon .day{min-height:84px;border:1px solid var(--ln);border-radius:12px;padding:6px 7px;font-size:12px;color:var(--mu);text-align:left;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,background .2s}
+.mon .day:hover{border-color:var(--ln2);background:var(--gl)}
+.mon .day.out{opacity:.35}
+.mon .day.today>span:first-child{background:var(--ac);color:var(--onac);border-radius:999px;padding:0 7px;align-self:flex-start}
+.mon .day.sel{border-color:var(--acl);background:var(--acs)}
+.ev{font-size:11px;line-height:1.3;color:var(--tx);background:color-mix(in srgb,var(--ac) 18%,transparent);border-left:2px solid var(--ac);border-radius:6px;padding:4px 6px}
+/* status */
+.kb{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:14px;overflow-x:auto;padding-bottom:6px}
+.col{border:1px solid var(--ln);border-radius:18px;padding:14px 12px;background:color-mix(in srgb,var(--bg) 65%,transparent);min-height:360px}
+.col h6{display:flex;align-items:center;gap:8px;font-weight:400;font-size:14px;padding:0 4px 12px;border-bottom:1px solid var(--ln);margin-bottom:12px}
+.col h6 i{width:8px;height:8px;border-radius:50%;background:var(--st,var(--mu))}
+.col h6 span{margin-left:auto;font-size:12px;color:var(--fa)}
+.kc{border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px;background:color-mix(in srgb,var(--bg) 80%,transparent);animation:fin .35s ease;transition:transform .2s,border-color .2s}
+.kc:hover{transform:translateY(-2px);border-color:var(--ln2)}
+.kc .t{font-size:13.5px;font-weight:400;line-height:1.35}
+.kc .m{font-size:11.5px;color:var(--fa);margin:4px 0 10px}
+.kc .f{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mu);white-space:nowrap}
+.kc .f svg{flex:none}
+.kc .f .sp{flex:1}
+.kc .f button{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:var(--mu)}
+.kc .f button:hover{background:var(--gl2);color:var(--tx)}
+.kc svg{width:13px;height:13px}
+/* scripts */
+.seg{display:inline-flex;border:1px solid var(--ln2);border-radius:999px;padding:3px;margin-bottom:12px}
+.seg button{padding:6px 14px;border-radius:999px;font-size:13px;color:var(--mu)}
+.seg button.on{background:var(--gl2);color:var(--tx);border:1px solid var(--ln2)}
+.sl{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px;border-radius:14px;border:1px solid transparent !important;transition:background .2s}
+.sl:hover{background:var(--gl)}
+.sl.on{background:var(--gl2);border-color:var(--ln2) !important}
+.sl .cb{width:18px;height:18px;border-radius:6px;border:1px solid var(--ln2);flex:none;margin-top:2px;display:grid;place-items:center}
+.sl .cb.on{background:var(--ac);border-color:var(--ac);color:var(--onac);font-size:11px}
+.sl small{display:block;font-size:11.5px;color:var(--fa)}
+.tog{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid var(--ln2) !important;border-radius:999px;font-size:13px}
+.tog i{width:36px;height:20px;border-radius:999px;background:var(--ln2);position:relative;transition:background .2s}
+.tog i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--tx);transition:transform .2s}
+.tog.on i{background:var(--ac)}.tog.on i::after{transform:translateX(16px);background:var(--bg)}
+.rowb{display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--acl) !important;background:var(--acs) !important;margin-bottom:10px;font-size:14px;text-align:left}
+.rowb svg{color:var(--ac)}
+/* ideas */
+.idea .top{display:flex;justify-content:space-between;font-size:11.5px;color:var(--fa);margin-bottom:8px}
+.idea p{font-size:14px;margin-bottom:12px}
+/* profile grid */
+.prof{max-width:430px;margin:0 auto}
+.prof .hd{display:flex;align-items:center;gap:26px;margin-bottom:12px}
+.prof .hd .a-av{width:74px;height:74px;font-size:28px;box-shadow:0 0 0 2px var(--ac),0 0 20px -4px var(--ac)}
+.prof .hd div{text-align:center;font-size:15px}
+.prof .hd small{display:block;font-size:11px;color:var(--fa)}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:14px}
+.ig button{position:relative;aspect-ratio:4/5;padding:8px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-size:11px;color:#fff !important;transition:transform .2s,outline .2s;outline:2px solid transparent}
+.ig button.sel{outline-color:var(--ac);transform:scale(.96)}
+.ig .bd{align-self:flex-start;font-size:9px;background:rgba(0,0,0,.35);border-radius:999px;padding:2px 7px}
+/* reels / design editors */
+.ed{display:grid;grid-template-columns:240px 1fr;gap:16px}
+.phone{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid var(--ln2);background:linear-gradient(170deg,color-mix(in srgb,var(--ac) 55%,#2b1a24),#120c10 75%)}
+.phone.play{animation:kb 6s ease-in-out infinite}
+@keyframes kb{50%{filter:brightness(1.15) saturate(1.2)}}
+.phone .cap{position:absolute;left:12px;right:12px;bottom:40px;text-align:center;font-weight:500;font-size:17px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.phone .cap span.on{color:var(--ac)}
+.prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--ac)}
+.play .prog{animation:pg 6s linear infinite}
+@keyframes pg{to{width:100%}}
+.tl{display:flex;gap:6px;position:relative;padding:10px 0}
+.tl div{flex:1;height:52px;border-radius:10px;border:1px solid var(--ln2);background:linear-gradient(160deg,var(--acs),transparent);font-size:11px;color:var(--mu);display:grid;place-items:center;cursor:pointer}
+.tl div.on{border-color:var(--ac);color:var(--tx)}
+.empty{border:1px dashed var(--ln2);border-radius:16px;padding:30px;text-align:center;color:var(--mu);font-size:13px}
+.empty .acts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.slides{display:flex;gap:12px;overflow:hidden}
+.slide{flex:0 0 calc(33.3% - 8px);aspect-ratio:4/5;border-radius:14px;border:1px solid var(--ln2);display:grid;place-items:center;text-align:center;padding:16px;font-size:16px;opacity:.5;transition:.35s;background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 30%,var(--bg)),var(--bg))}
+.slide.on{opacity:1;box-shadow:0 0 30px -10px var(--ac);transform:scale(1.03)}
+.slide.f-Serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px}
+.slide.f-Bold{font-weight:600;font-size:20px;text-transform:uppercase}
+/* footage */
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.clip{aspect-ratio:16/11;border-radius:14px;border:1px solid var(--ln);padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;animation:fin .35s ease}
+.clip b{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:400}
+/* analytics */
+.big{font-weight:200;font-size:34px;line-height:1.1}
+.pl{display:grid;grid-template-columns:80px 1fr 60px;gap:10px;align-items:center;font-size:12.5px;margin-bottom:12px}
+.pl i{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--neon),var(--ac));transition:width .6s}
+.pl span{text-align:right;color:var(--fa)}
+.chart path.l{stroke:var(--ac);stroke-width:2;fill:none;filter:drop-shadow(0 0 6px var(--ac))}
+.chart path.a{fill:url(#ag);stroke:none}
+.chart circle{fill:var(--bg);stroke:var(--ac);stroke-width:2}
+.chart line{stroke:var(--ln);stroke-width:1}
+/* countdown */
+.cdg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.cdg div{border:1px solid var(--ln);border-radius:14px;padding:18px 6px;text-align:center;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.cdg b{display:block;font-weight:200;font-size:40px;letter-spacing:0;color:var(--tx);font-variant-numeric:tabular-nums}
+/* brain */
+.tree{display:block;width:100%;height:220px}
+.tree path{stroke:var(--ln2);stroke-width:1.4;fill:none;transition:stroke .4s}
+.tree path.on{stroke:var(--ac);filter:drop-shadow(0 0 4px var(--ac))}
+.tree circle{fill:var(--bg);stroke:var(--ln2)}
+.tree circle.on{fill:var(--ac);stroke:var(--ac)}
+.tree text{fill:var(--mu);font-size:7px;text-anchor:middle;dominant-baseline:middle}
+.sec{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:14px;border:1px solid transparent !important;margin-bottom:6px}
+.sec:hover,.sec.on{background:var(--gl2);border-color:var(--ln2) !important}
+.sec .nb{width:28px;height:28px;border-radius:50%;border:1px solid var(--ln2);display:grid;place-items:center;font-size:12px;color:var(--mu);flex:none}
+.sec .bx{flex:1;min-width:0}
+.sec .bx small{display:block;font-size:11.5px;color:var(--fa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec .pr{height:3px;border-radius:3px;background:var(--ln2);margin-top:6px;overflow:hidden}
+.sec .pr i{display:block;height:100%;background:var(--ac);transition:width .4s}
+.sec .pc{font-size:12px;color:var(--mu)}
+.grpt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:12px}
+/* settings */
+.pals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pal{border:1px solid var(--ln2) !important;border-radius:14px;padding:10px;text-align:left;font-size:11.5px;color:var(--mu)}
+.pal.on{border-color:var(--ac) !important;box-shadow:0 0 0 1px var(--ac),0 0 20px -8px var(--ac);color:var(--tx)}
+.pal .sw{display:flex;height:22px;border-radius:7px;overflow:hidden;margin-bottom:6px}
+.pal .sw i{flex:1}
+.fonts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fonts button{border:1px solid var(--ln2) !important;border-radius:14px;padding:12px;text-align:left}
+.fonts button.on{border-color:var(--ac) !important}
+.fonts b{display:block;font-size:20px;font-weight:400}
+.fonts small{font-size:11px;color:var(--fa)}
+/* license */
+.lic h6{font-size:15px;font-weight:400;margin:18px 0 6px;display:flex;gap:14px}
+.lic h6 span{color:var(--fa);font-size:12px;padding-top:2px}
+.lic p{color:var(--mu);font-size:13px;padding-left:30px}
+.toast2{position:absolute;left:50%;bottom:20px;transform:translate(-50%,16px);z-index:8;background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--acl);color:var(--tx);font-size:13px;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(10px);white-space:nowrap}
+.toast2.show{opacity:1;transform:translate(-50%,0)}
+.wmk{position:absolute;inset:0;pointer-events:none;z-index:7;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='170'%3E%3Ctext x='20' y='95' transform='rotate(-18 150 85)' font-family='Georgia' font-style='italic' font-size='15' fill='%23f3b9c9' fill-opacity='.07'%3EDEMO · by.umimiftahh%3C/text%3E%3C/svg%3E")}
+@media (max-width:1100px){.tiles{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){
+  .app{grid-template-columns:1fr;height:640px}
+  .a-side{position:absolute;inset:0 22% 0 0;z-index:6;transform:translateX(-102%);transition:transform .3s;box-shadow:20px 0 50px rgba(0,0,0,.5);background:var(--bg)}
+  .app.menu .a-side{transform:none}
+  .a-main{padding:16px 16px 30px}
+  .a-menu{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--ln2) !important;border-radius:999px;font-size:13px;margin-bottom:14px}
+  .ph{flex-direction:column}
+  .ph h4{font-size:23px}
+  .g2,.g3,.g4,.g5,.ed,.cclock{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr}
+  .tiles .tile:nth-child(n+3){display:none}
+  .hero{padding:20px 16px}
+  .hero .photo{position:relative;right:auto;top:auto;margin-bottom:14px}
+  .hero h5{font-size:25px}.hero .clk{font-size:36px}
+  .lily{width:110px;height:170px;opacity:.45}
+  .kb{grid-template-columns:repeat(5,200px)}
+  .mon{gap:4px}.mon .day{min-height:52px;padding:4px;font-size:11px}.mon .ev{display:none}
+  .mon .day.has::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac);align-self:center}
+  .fg{grid-template-columns:1fr 1fr}
+  .cdg b{font-size:28px}
+  .ring{margin:auto}
+  .phone{max-width:200px;margin:auto}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="logo">by<span>.</span>umimiftahh</a>
+    <nav>
+      <a href="#preview">Live demo</a>
+      <a href="#features">Inside the Lab</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#pricing" class="btn btn-dark">Subscribe</a>
+  </div>
+</header>
+
+<main>
+<section class="first" id="preview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">The Creator Lab</div>
+      <h1>Create smarter. <em>Work systematically.</em></h1>
+      <p class="lead">One calm workspace for your whole content process: ideas, scripts, briefs, reels, carousels and your calendar, built around your own brand voice.</p>
+      <div class="ctas"><a href="#pricing" class="btn btn-dark">Subscribe now</a><a href="#features" class="btn btn-line">What's inside</a></div>
+    </div>
+    <p class="notice nocopy reveal" data-t="This is the real Creator Lab menu. Open any page and try it: plan a day, move a card, write an idea, build a carousel, switch the palette. It runs on sample content and resets when you reload."></p>
+    <div class="device reveal">
+      <div class="device-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url" id="url">thecreatorlab · home</div>
+        <span class="live"><i></i>Live demo</span>
+      </div>
+      <div class="app" id="app">
+        <canvas class="a-glit" id="aglit" aria-hidden="true"></canvas>
+        <div class="a-grid" aria-hidden="true"></div>
+        <aside class="a-side">
+          <div class="a-who"><div class="a-av" id="a-av">T</div><div><b id="a-name">The Creator Lab</b><small id="a-tag">by.umimiftahh</small></div></div>
+          <nav class="a-nav" id="anav"></nav>
+          <div class="a-copy">© 2026 by.umimiftahh. All rights reserved.</div>
+        </aside>
+        <div class="a-main" id="amain">
+          <button class="a-menu" data-a="menu">☰ Menu</button>
+          <div id="view"></div>
+        </div>
+        <div class="wmk" aria-hidden="true"></div>
+        <div class="toast2" id="atoast" role="status"></div>
+      </div>
+    </div>
+    <div class="notice under nocopy reveal" data-t="Demo with sample content. Nothing you type here is saved."></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">What's inside</div>
+      <h2>Everything your content needs, <em>in one system.</em></h2>
+      <p class="lead">Stop jumping between notes apps, spreadsheets and editors. The Creator Lab keeps every step of a post in one place.</p>
+    </div>
+    <div class="feat">
+      <div class="fc reveal"><h3>My Brand Brain</h3><p>Write down your audience, pillars, tone and stories once. The AI tools use it, so ideas and scripts sound like you.</p></div>
+      <div class="fc reveal"><h3>AI hooks &amp; scripts</h3><p>Type or speak an idea and get hooks, a script, a caption and a brief, saved and linked for you. AI-assisted, always editable.</p></div>
+      <div class="fc reveal"><h3>Reels editor</h3><p>Arrange clips, add text and subtitles, cut silences and try three hook versions of the same reel.</p></div>
+      <div class="fc reveal"><h3>Post &amp; carousel designer</h3><p>Design single posts and carousels in your own palette and fonts, then preview them on your profile grid.</p></div>
+      <div class="fc reveal"><h3>Calendar, status &amp; briefs</h3><p>See what's planned, what's in progress and what's ready to post. Every piece has a brief so nothing gets lost.</p></div>
+      <div class="fc reveal"><h3>Trending Lab &amp; 12 languages</h3><p>Find formats that work in your niche and turn them into your own ideas. The whole workspace runs in 12 languages.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">How it works</div>
+      <h2>From idea to <em>ready to post.</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Subscribe</h3><p>Pick a plan and open The Creator Lab with your member code.</p></div>
+      <div class="step reveal"><h3>Teach it your brand</h3><p>Fill in My Brand Brain and pick your palette, so every tool starts from your voice and look.</p></div>
+      <div class="step reveal"><h3>Create with a system</h3><p>Capture ideas, write, design and schedule, then track what's planned and what's done.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="price-sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Pricing</div>
+      <h2>Simple plans. <em>Full access.</em></h2>
+      <p class="lead">Every plan gives you the full Creator Lab.</p>
+    </div>
+    <div class="plans">
+      <div class="plan hl reveal">
+        <span class="badge">First 100 members</span>
+        <div class="tag">Founder launch</div>
+        <h3>Founder</h3>
+        <div class="was"><s>$15</s><span>Save 40%</span></div><div class="amt">$9<small> /month</small></div>
+        <ul>
+          <li>The full Creator Lab</li>
+          <li>Price stays $9 while your subscription stays active</li>
+          <li>Only for the first 100 members</li>
+        </ul>
+        <a href="#" class="btn btn-blush" data-store="founder">Subscribe · $9</a>
+      </div>
+      <div class="plan reveal">
+        <div class="tag">Monthly</div>
+        <h3>Regular</h3>
+        <div class="was" style="visibility:hidden"><s>&nbsp;</s></div><div class="amt">$15<small> /month</small></div>
+        <ul>
+          <li>The full Creator Lab</li>
+          <li>Billed monthly</li>
+          <li>Cancel any time; access runs to the end of the paid month</li>
+        </ul>
+        <a href="#" class="btn btn-line" data-store="monthly">Subscribe · $15</a>
+      </div>
+      <div class="plan reveal">
+        <div class="tag">Yearly</div>
+        <h3>Annual</h3>
+        <div class="was"><s>$180</s><span>Save $31</span></div><div class="amt">$149<small> /year</small></div>
+        <ul>
+          <li>The full Creator Lab</li>
+          <li>One payment for the year</li>
+          <li>12 months at $15 would be $180</li>
+        </ul>
+        <a href="#" class="btn btn-line" data-store="annual">Subscribe · $149</a>
+      </div>
+    </div>
+    <p class="fine">Prices in USD. If you cancel the Founder plan and come back later, the regular price applies. Payments are not refunded once a billing period has started; if you're charged twice or the Lab won't open, tell us within 7 days and we'll fix it or refund you.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">Questions</div><h2>Good to <em>know.</em></h2></div>
+    <div class="faq">
+      <details><summary>What is The Creator Lab?</summary><p>A content workspace for creators: calendar, status board, scripts, idea bank, briefs, reels editor, post and carousel designer, analytics notes and My Brand Brain, all in one place.</p></details>
+      <details><summary>How do the AI features work?</summary><p>The AI tools run through Claude. Inside Claude they write hooks, scripts and captions from your Brand Brain. Everything they write is a draft you can edit.</p></details>
+      <details><summary>Where is my content stored?</summary><p>Your work is saved in your own browser on your device. You can export it any time.</p></details>
+      <details><summary>Does it post to Instagram or TikTok for me?</summary><p>No. The Lab helps you plan, write and design. You post to your platforms yourself.</p></details>
+      <details><summary>Will it grow my account?</summary><p>We can't promise views, followers or income. The Lab gives you a system to create more consistently; results depend on your content and audience.</p></details>
+      <details><summary>Is the demo the full Lab?</summary><p>No. The demo runs on sample content so you can feel how each page works. The full Lab saves your work, uses your Brand Brain with Claude and has the complete editors.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-end" style="padding-top:0">
+  <div class="wrap reveal">
+    <div class="eyebrow">Build · Create · Master</div>
+    <h2>Your content deserves <em>a system.</em></h2>
+    <p>Founder price $9/month for the first 100 members.</p>
+    <a href="#pricing" class="btn btn-blush">Subscribe now</a>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Calendar</span><span>✦</span><span>Scripts</span><span>✦</span><span>Idea bank</span><span>✦</span><span>Briefs</span><span>✦</span><span>Reels editor</span><span>✦</span><span>Post &amp; carousel</span><span>✦</span><span>Trending Lab</span><span>✦</span><span>My Brand Brain</span><span>✦</span>
+  <span>Calendar</span><span>✦</span><span>Scripts</span><span>✦</span><span>Idea bank</span><span>✦</span><span>Briefs</span><span>✦</span><span>Reels editor</span><span>✦</span><span>Post &amp; carousel</span><span>✦</span><span>Trending Lab</span><span>✦</span><span>My Brand Brain</span><span>✦</span>
+</div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">by.umimiftahh</span>
+    <span>© 2026 by.umimiftahh. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Store links are placeholders until the Payhip URLs exist.
+  document.querySelectorAll('[data-store]').forEach(a => a.addEventListener('click', e => { if (a.getAttribute('href') === '#') e.preventDefault(); }));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // The notices around the demo are drawn by CSS and can't be copied.
+  document.querySelectorAll('.nocopy').forEach(n => ['copy','cut','contextmenu','selectstart'].forEach(ev => n.addEventListener(ev, e => e.preventDefault())));
+})();
+// ===== The Creator Lab live demo =====
+// Written for this landing page only. It copies the look of the dashboard with sample data;
+// none of the real dashboard's code, member-code logic or storage is here. State lives in memory and resets on reload.
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const P = {
+    home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    board:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',
+    pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+    bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+    file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+    grid:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+    reel:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4l2 5M14 4l2 5M10 13l4 2-4 2z"/>',
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    car:'<rect x="7" y="4" width="10" height="16" rx="2"/><path d="M4 7v10M20 7v10"/>',
+    compass:'<circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-4 1 2-5z"/>',
+    chart:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    rocket:'<path d="M12 3c3 2 4 6 3 10l-3 3-3-3c-1-4 0-8 3-10z"/><path d="M9 13l-3 2 1 4 3-2M15 13l3 2-1 4-3-2"/>',
+    hash:'<path d="M5 9h15M4 15h15M10 3L8 21M16 3l-2 18"/>',
+    brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+    palette:'<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.5 0-1.5-1-1.5-1-3s1-2 2.5-2H18a3 3 0 0 0 3-3c0-4.5-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
+    lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>', send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>', mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+    img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+    edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>', dup:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+    trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    l:'<path d="M15 6l-6 6 6 6"/>', r:'<path d="M9 6l6 6-6 6"/>', star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>', play:'<path d="M7 4l13 8-13 8z"/>', pause:'<path d="M8 4v16M16 4v16"/>',
+    cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/>', up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+  };
+  const ic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[k] || ''}</svg>`;
+  const NAV = [
+    ['Workspace', [['home','Home','home'],['calendar','Calendar','cal'],['status','Status','board'],['scripts','Scripts','pen'],['ideas','Idea bank','bulb'],['briefs','Briefs','file'],['profile','Profile grid','grid']]],
+    ['Creative studio', [['reels','Reels editor','reel'],['footage','Footage library','layers'],['design','Post & carousel','car'],['trending','Trending Lab','compass']]],
+    ['Creator tools', [['analytics','Analytics','chart'],['countdown','Countdown','rocket'],['hashtags','Hashtags','hash']]],
+    ['Brand', [['brain','My Brand Brain','brain'],['settings','Brand settings','palette'],['subscription','Subscription','lock'],['license','License','file']]],
+  ];
+  const now = new Date(), Y = now.getFullYear(), M = now.getMonth(), TODAY = now.getDate();
+  const DIM = new Date(Y, M + 1, 0).getDate();
+  const MONTH = now.toLocaleString('en', {month:'long'});
+  const dd = d => `${MONTH.slice(0,3)} ${d}`;
+  const clampD = d => Math.min(DIM, Math.max(1, d));
+  const ST = [['Idea','color-mix(in srgb,var(--tx) 55%,var(--bg))'],['Brief','color-mix(in srgb,var(--ac) 20%,var(--tx))'],['Production','color-mix(in srgb,var(--ac) 35%,#ffc98a)'],['Ready','var(--ac)'],['Live','var(--neon)']];
+  let uid = 20;
+  const C = [
+    ['Weekly Q&A','Instagram','Story',0,+2],['My weekend routine','Instagram','Reels',0,+6],['Free planner template','Instagram','Carousel',0,+9],
+    ['Carousel: how to build a content calendar','Instagram','Carousel',1,+1],['Caption tips that invite comments','Threads','Feed',1,+4],
+    ['Behind the scenes: my filming setup','TikTok','Video',2,0],['Review of my favourite work tools','YouTube','Video',2,+3],
+    ['5 morning habits that make you productive','Instagram','Reels',3,0],
+    ['Casual chat: starting from zero','Instagram','Reels',4,-4],['Day in my life, working from home','TikTok','Video',4,-2],['Myths vs facts about posting consistently','Instagram','Carousel',4,-1],
+  ].map(([t,pl,f,s,o],i) => ({id:i+1,t,pl,f,s,day:clampD(TODAY+o),rec:s>=3,
+    hook: i===7 ? 'If your mornings always feel rushed, try these five small things.' : `The honest version of "${t.toLowerCase()}".`,
+    script: i===7 ? '1. Wake up without grabbing your phone.\n2. Drink a glass of water.\n3. Write down three priorities for today.\n4. Move lightly for five minutes.\n5. Start with the hardest task first.' : 'Hook: say the result first.\nPoint 1: the problem in one line.\nPoint 2: what you do instead.\nCTA: save this for later.'}));
+  const D = {
+    r:'home', name:'Creator', brand:'The Creator Lab', tagline:'by.umimiftahh', mode:'ai', chatOut:'', rec:false,
+    sel:8, filt:'All', aiOpen:false, cal:TODAY,
+    ideas:[{tag:'Education',pl:'Instagram',d:dd(clampD(TODAY-3)),t:'A "one-minute lesson" series: one quick tip every Monday.'},{tag:'Community',pl:'Instagram',d:dd(clampD(TODAY-1)),t:'The questions my audience asks most, answered one by one.'},{tag:'Entertainment',pl:'TikTok',d:dd(clampD(TODAY-2)),t:'Content plan vs reality for one week, played for laughs.'},{tag:'Lifestyle',pl:'Instagram',d:dd(TODAY),t:'Before and after of my workspace once it is tidied up.'}],
+    bsel:4, grid:null, gsel:null, unpub:true,
+    reel:null, play:false, clip:0, design:null, slide:0, dfont:'Clean', dtext:'How to build a content calendar',
+    clips:[['Talking','Intro to camera'],['B-roll','Coffee pour'],['B-roll','Desk pan'],['Photo','Flat lay'],['Talking','Tip #2'],['Green screen','Reacting'],['B-roll','Typing close-up'],['Other','Screen recording']],
+    fcat:'All types', fq:'',
+    refs:[], saved:new Set(),
+    data:[1200,1900,1700,2600,2300,3400,4100], plats:[['Instagram',11300],['TikTok',8000],['YouTube',3400]],
+    launches:[{n:'Planner e-book launch',d:new Date(Y + (M===11?1:0), (M+1)%12, 12, 19, 0)}],
+    sets:[{n:'Creator education',t:['#contenttips','#contentcreator','#learncontent','#creatortips','#socialmedia']},{n:'Lifestyle',t:['#dailyroutine','#productivity','#wfh','#selfgrowth']},{n:'Promo',t:['#launch','#newproduct','#promo']}],
+    brain:{1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:.33,10:0,11:0}, bsec:1,
+    pal:'pink', font:'Outfit', code:'',
+  };
+  const BS = [['Who you are',[[1,'You','Your story and what you stand for'],[2,'Your page','Handle, platforms and what it is about'],[3,'Vision & goals','Where you want to go'],[4,'Business','What you offer']]],['Who you talk to and how',[[5,'Audience','Who you help'],[6,'Story bank','Your best stories'],[7,'Voice & taste','How you talk']]],['How you make content',[[8,'Strategy','Your content pillars and formats'],[9,'What works','Your best posts and why'],[10,'Footage','What you film'],[11,'Editing style','How your edits look']]]];
+  const TRN = [['Before / after','Show the change in two shots.'],['3 mistakes','Name three mistakes and fix each one.'],['Day in the life','Short real clips with text on screen.'],['Myth vs truth','Say the belief, then what is true.'],['Tiny tutorial','One skill in under 30 seconds.'],['Ask me','Answer one question from your comments.']];
+  const app = $('#app'), view = $('#view');
+  let tmr = [];
+  const toast = m => { const t = $('#atoast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200); };
+  const PH = (eb, t, p, btn='') => `<div class="ph"><div><div class="eb">${eb}</div><h4>${t}</h4><p>${p}</p></div>${btn}</div>`;
+  const NEWC = `<button class="pb" data-a="newc">${ic('plus')}New content</button>`;
+  const CHAT = (ph, label='Create with AI', chips='') => `<form class="chat" data-f="chat"><textarea name="q" placeholder="${ph}"></textarea><div class="row">${chips || `<span class="fa" style="display:inline-flex;gap:6px;align-items:center">${ic('spark')}${label}</span>`}<span class="sp"></span><button type="button" class="ib ${D.rec?'rec':''}" data-a="mic" aria-label="Voice">${ic('mic')}</button><button class="ib go" aria-label="Send">${ic('send')}</button></div><div class="hint">Demo: answers are samples. In the Lab, Claude writes them from your Brand Brain.</div></form>${D.chatOut ? `<div class="res">${D.chatOut}</div>` : ''}`;
+  const byS = s => C.filter(c => c.s === s);
+  const kcard = c => `<div class="kc"><div class="t">${esc(c.t)}</div><div class="m">${c.pl} · ${c.f}</div><div class="f">${ic('cal')}<span>${dd(c.day)}</span><span class="sp"></span><button data-a="edit" data-id="${c.id}" title="Edit">${ic('edit')}</button><button data-a="dup" data-id="${c.id}" title="Duplicate">${ic('dup')}</button><button data-a="del" data-id="${c.id}" title="Delete">${ic('trash')}</button>${c.s>0?`<button data-a="mv" data-id="${c.id}" data-d="-1" title="Back">${ic('l')}</button>`:''}${c.s<4?`<button data-a="mv" data-id="${c.id}" data-d="1" title="Next">${ic('r')}</button>`:''}</div></div>`;
+  const words = s => (s.trim().match(/\S+/g) || []).length;
+  const hue = i => `hsl(${(330 + i*23) % 360} 45% ${28 + (i%3)*8}%)`;
+  const LILY = `<svg viewBox="0 0 200 300"><defs><radialGradient id="lp" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="var(--ac)"/><stop offset="1" stop-color="var(--ac)" stop-opacity=".15"/></radialGradient></defs>
+    <path d="M100 300 C98 240 104 200 100 150" stroke="#6f8f78" stroke-width="2.5" fill="none" opacity=".7"/><path d="M100 250 C70 230 55 200 50 170 C80 190 95 215 100 250z" fill="#5d7f68" opacity=".5"/><path d="M101 280 C130 255 148 230 150 205 C125 225 108 250 101 280z" fill="#5d7f68" opacity=".45"/>
+    ${[0,60,120,180,240,300].map(a=>`<ellipse cx="100" cy="112" rx="11" ry="34" transform="rotate(${a} 100 145)" fill="url(#lp)" opacity=".85"/>`).join('')}<circle cx="100" cy="145" r="5" fill="#fff" opacity=".9"/>
+    ${[30,90,150,210,270,330].map(a=>`<ellipse cx="55" cy="198" rx="6" ry="18" transform="rotate(${a} 55 215)" fill="url(#lp)" opacity=".6"/>`).join('')}</svg>`;
+
+  const V = {
+    home(){
+      const h = now.getHours(), g = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+      const pick = byS(1)[0] || C[0], ready = byS(3)[0], next = C.filter(c => c.day > TODAY).sort((a,b)=>a.day-b.day)[0];
+      const T = [['pen','Pick up',pick?.t,'Brief · Open script','scripts'],['chart','Best so far','Day in my life','5,200 views · Make another','analytics'],['send','Ready to post',ready?.t||'Nothing yet',ready?dd(ready.day):'','status'],['cal','Coming up',next?.t||'Nothing planned',next?dd(next.day):'','calendar']];
+      return `<div class="tiles">${T.map(([i,l,t,s,go])=>`<button class="tile" data-go="${go}"><span class="ic">${ic(i)}</span><div><small>${l}</small><div class="tt">${esc(t)}</div><div class="ts">${esc(s)}</div></div></button>`).join('')}</div>
+      <div class="hero"><div class="lily l">${LILY}</div><div class="lily r">${LILY}</div><button class="gb photo" data-a="photo">${ic('img')}Add photo</button>
+        <div class="clk" data-clock="hms">--:--:--</div><div class="dt">${now.toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div>
+        <h5>${g}, <span>${esc(D.name)}</span></h5><p class="sub">You have ${C.filter(c=>c.day===TODAY).length} scheduled posts today. Slow and steady, consistency wins.</p>
+        ${CHAT('Got an idea? Type it and press Enter','',`<button type="button" class="chip ${D.mode==='ai'?'on':''}" data-a="mode" data-v="ai">Create with AI</button><button type="button" class="chip ${D.mode==='idea'?'on':''}" data-a="mode" data-v="idea">Idea bank</button>`)}
+        <div class="acts"><button class="pb" data-a="newc">${ic('plus')}New content</button><button class="gb" data-go="calendar">${ic('cal')}Open calendar</button></div></div>
+      <div class="gr g4">${[['layers','Content this month',C.length,'all statuses'],['clock','Scheduled this week',C.filter(c=>c.day>=TODAY&&c.day<TODAY+7).length,'Monday to Sunday'],['send','Ready to post',byS(3).length,'just upload'],['star','Published',byS(4).length,'this month']].map(([i,l,n,s])=>`<div class="cd stat lift"><div class="ct">${ic(i)}${l}</div><div class="n">${n}</div><div class="fa">${s}</div></div>`).join('')}</div>`;
+    },
+    calendar(){
+      const first = (new Date(Y, M, 1).getDay() + 6) % 7, cells = [];
+      for (let i = 0; i < first; i++) cells.push('<div class="day out"></div>');
+      for (let d = 1; d <= DIM; d++){ const ev = C.filter(c => c.day === d);
+        cells.push(`<button class="day ${d===TODAY?'today':''} ${d===D.cal?'sel':''} ${ev.length?'has':''}" data-a="cday" data-d="${d}"><span>${d}</span>${ev.slice(0,2).map(c=>`<span class="ev">${esc(c.t)}</span>`).join('')}</button>`); }
+      const sel = C.filter(c => c.day === D.cal);
+      return PH('Calendar','Calendar','Tap a date to see its content, then add or move posts.',`<button class="pb" data-a="newday">${ic('plus')}New content</button>`)+
+      `<div class="cd mb"><div class="cclock"><div><div style="font-size:17px">Day ${TODAY} of ${DIM}</div><div class="fa">${MONTH} ${Y}</div><div class="bar"><i style="width:${TODAY/DIM*100}%"></i></div></div>
+        <div class="ring"><svg viewBox="0 0 170 170"><circle class="tr" cx="85" cy="85" r="78" fill="none"/><circle class="br" data-ring cx="85" cy="85" r="78" fill="none" stroke-dasharray="490" stroke-dashoffset="490"/></svg><b data-clock="hms">--:--:--</b><small>${now.toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric'})}</small></div>
+        <div style="text-align:right"><div style="font-size:17px">${C.length} planned this month</div><div class="fa">${Intl.DateTimeFormat().resolvedOptions().timeZone||''}</div></div></div></div>
+      <div class="cd mb"><div class="ct" style="font-size:18px;font-weight:300">${MONTH} ${Y}</div><div class="mon">${['MON','TUE','WED','THU','FRI','SAT','SUN'].map(x=>`<div class="dh">${x}</div>`).join('')}${cells.join('')}</div></div>
+      <div class="cd"><div class="ct">${ic('cal')}${dd(D.cal)}<span class="r">${sel.length} planned</span></div>${sel.map(kcard).join('') || '<div class="fa mb">Nothing planned yet.</div>'}<button class="gb" data-a="newday">${ic('plus')}Add content to this day</button></div>`;
+    },
+    status(){
+      return PH('Status','Status','Move cards between columns to change status. Everything else updates with it.',NEWC)+
+      `<div class="kb">${ST.map(([n,c],i)=>`<div class="col" style="--st:${c}"><h6><i></i>${n}<span>${byS(i).length}</span></h6>${byS(i).map(kcard).join('')}</div>`).join('')}</div>`;
+    },
+    scripts(){
+      const list = C.filter(c => D.filt==='All' || (D.filt==='Recorded') === c.rec), s = C.find(c => c.id === D.sel) || C[0];
+      return PH('Scripts','Scripts','Write hooks, scripts and captions. Everything saves as you type.')+CHAT('e.g. a 30-second script about 3 morning habits')+
+      `<div class="gr" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)"><div class="cd"><div class="seg">${['All','Not recorded','Recorded'].map(f=>`<button class="${D.filt===f?'on':''}" data-a="filt" data-v="${f}">${f}</button>`).join('')}</div>
+        ${list.map(c=>`<button class="sl ${c.id===s.id?'on':''}" data-a="pick" data-id="${c.id}"><span class="cb ${c.rec?'on':''}" data-a="recd" data-id="${c.id}">${c.rec?'✓':''}</span><span>${esc(c.t)}<small>${dd(c.day)} · ${c.f}</small></span></button>`).join('')}</div>
+      <div class="cd"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap"><div><div style="font-size:19px">${esc(s.t)}</div><div class="fa">${dd(s.day)} · ${s.pl} · ${s.f}</div></div><button class="tog ${s.rec?'on':''}" data-a="recd" data-id="${s.id}"><i></i>${ic('mic')}Recorded</button></div>
+        <div style="margin:12px 0"><button class="tb" data-a="edit" data-id="${s.id}">${ic('edit')}Edit</button><button class="tb" data-a="dup" data-id="${s.id}">${ic('dup')}Duplicate</button><button class="tb" data-a="del" data-id="${s.id}">${ic('trash')}Delete</button></div>
+        <button class="rowb" data-a="style">${ic('eye')}Your style</button><button class="rowb" data-a="aiw">${ic('spark')}AI hook &amp; script writer</button>
+        ${D.aiOpen ? `<div class="res"><b>5 hooks · sample</b>${['Stop scrolling if your mornings feel rushed.','I tried this for 30 days. Here is what changed.','Nobody talks about the first 10 minutes of your day.','Three habits, zero extra time.','Do this before you check your phone.'].map(h=>`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px"><span>${h}</span><button class="chip" data-a="usehook" data-v="${esc(h)}">Use</button></div>`).join('')}</div>` : ''}
+        <label class="lbl" style="margin-top:6px">Hook</label><textarea class="inp" rows="2" data-in="hook">${esc(s.hook)}</textarea><div class="fa" style="text-align:right;margin:4px 0 10px" data-wc>${words(s.hook)} words</div>
+        <label class="lbl">Script</label><textarea class="inp" rows="7" data-in="script">${esc(s.script)}</textarea></div></div>`;
+    },
+    ideas(){
+      return PH('Idea bank','Idea bank','Catch an idea before it slips away. Turn any idea into a script with one tap.')+
+      `<form class="cd mb" data-f="idea"><textarea class="inp mb" name="t" rows="2" placeholder="Write your content idea…"></textarea><div class="gr g3" style="align-items:end"><div><label class="lbl">Tag / pillar</label><input class="inp" name="tag" placeholder="e.g. Education"></div><div><label class="lbl">Platform</label><select class="inp" name="pl"><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Threads</option></select></div><button class="pb" style="justify-content:center">${ic('plus')}Save idea</button></div></form>
+      <div class="gr g2">${D.ideas.map((x,i)=>`<div class="cd idea lift"><div class="top"><span class="tag">${esc(x.tag||'Idea')}</span><span>${esc(x.pl)} · ${esc(x.d)}</span></div><p>${esc(x.t)}</p><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="tb" data-a="bprompt">${ic('copy')}Copy brief prompt</button><button class="tb" data-a="mkscript" data-i="${i}">${ic('pen')}Make a script</button><span style="flex:1"></span><button class="tb" data-a="delidea" data-i="${i}" title="Delete">${ic('trash')}</button></div></div>`).join('')}</div>`;
+    },
+    briefs(){
+      const list = C.filter(c => c.s >= 1 && c.s <= 3), b = C.find(c => c.id === D.bsel) || list[0];
+      return PH('Briefs','Briefs','Every piece of content gets a brief. Preview it here and make the Reel or carousel from it.',`<button class="pb" data-a="newc">${ic('plus')}New brief</button>`)+CHAT('Type or say your content idea. AI writes the script and the brief is ready.')+
+      `<div class="gr" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr)"><div class="cd"><div class="seg"><button class="on">Active (${list.length})</button><button data-a="trash">Trash (0)</button></div>${list.map(c=>`<button class="sl ${b&&c.id===b.id?'on':''}" data-a="bpick" data-id="${c.id}">${ic('file')}<span>${esc(c.t)}<small>${dd(c.day)}</small></span></button>`).join('')}</div>
+      ${b ? `<div class="cd"><div class="eb fa" style="letter-spacing:.16em">BRIEFS</div><div style="font-size:20px;margin:4px 0 14px">${esc(b.t)}</div>
+        <div class="cd mb" style="padding:12px"><span class="fa" style="margin-right:8px">Create content</span><button class="chip" data-go="reels">${ic('reel')}Create Reel</button><button class="chip" data-go="design">${ic('car')}Carousel</button><button class="chip" data-go="design">${ic('img')}Single post</button></div>
+        <div class="mb"><span class="tag">${b.pl} · ${b.f}</span><span class="tag" style="border-color:var(--acl);color:var(--ac)">● ${ST[b.s][0]}</span></div>
+        <div class="fa" style="letter-spacing:.14em;margin-bottom:6px">FROM SCRIPTS</div><div class="lbl">Hook</div><p style="margin-bottom:10px">${esc(b.hook)}</p><div class="lbl">Script</div><p style="white-space:pre-line;color:var(--mu)">${esc(b.script)}</p>
+        <div style="margin-top:12px"><button class="tb" data-a="edit" data-id="${b.id}">${ic('pen')}Open script</button></div></div>` : '<div class="cd fa">No briefs.</div>'}</div>`;
+    },
+    profile(){
+      if (!D.grid) D.grid = C.slice().reverse().map(c => c.id);
+      const items = D.grid.map(id => C.find(c => c.id === id)).filter(c => c && (D.unpub || c.s === 4)).slice(0, 12);
+      return PH('Profile grid','Profile grid','Preview your feed from scheduled and published content. Tap two posts to swap them.')+
+      `<div class="cd prof"><div class="hd"><div class="a-av">${esc(D.brand[0]||'T')}</div><div>${C.length}<small>posts</small></div><div>2,590<small>followers</small></div><div>180<small>following</small></div></div>
+        <div style="font-weight:400">${esc(D.brand)}</div><div class="fa">@thecreatorlab</div><div class="fa">${esc(D.tagline)}</div>
+        <div style="margin-top:12px"><button class="tog ${D.unpub?'on':''}" data-a="unpub"><i></i>Show unpublished</button></div>
+        <div class="ig">${items.map((c,i)=>`<button class="${D.gsel===c.id?'sel':''}" data-a="gtile" data-id="${c.id}" style="background:linear-gradient(170deg,${hue(c.id)},#120c10)"><span class="bd">${c.s===4?'Posted':'Scheduled'}</span><span>${esc(c.t)}</span></button>`).join('')}</div></div>`;
+    },
+    reels(){
+      const r = D.reel;
+      const body = !r ? `<div class="cd"><div class="empty">No reel projects yet.<div class="acts"><button class="pb" data-a="newreel">${ic('plus')}New reel project</button></div></div></div>` :
+      `<div class="cd ed"><div><div class="phone ${D.play?'play':''}"><div class="cap">${r.txt.split(' ').map((w,i)=>`<span data-w="${i}">${esc(w)}</span>`).join(' ')}</div><i class="prog"></i></div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:12px"><button class="pb" data-a="play">${ic(D.play?'pause':'play')}${D.play?'Pause':'Play'}</button></div></div>
+        <div><div class="ct">${ic('reel')}${esc(r.name)}<span class="r">${r.clips.length} clips · 9:16</span></div>
+          <label class="lbl">Text on screen</label><input class="inp mb" data-in="rtxt" value="${esc(r.txt)}" maxlength="70">
+          <div class="mb"><button class="chip ${r.hl?'on':''}" data-a="hl">Highlight spoken word</button><button class="chip" data-a="subs">Subtitles from script</button></div>
+          <div class="lbl">Automation</div><div class="mb"><button class="gb" data-a="cut">${ic('cut')}Cut silences</button> <button class="gb" data-a="hooks3">${ic('spark')}3 hook versions</button></div>
+          ${r.versions ? `<div class="res"><b>Hook versions · sample</b>${r.versions.map(v=>`<div>• ${esc(v)}</div>`).join('')}</div>` : ''}
+          <div class="lbl">Timeline</div><div class="tl">${r.clips.map((c,i)=>`<div class="${D.clip===i?'on':''}" data-a="clip" data-i="${i}">${esc(c)}</div>`).join('')}</div></div></div>`;
+      return PH('Creative studio','Reels video editor','Edit Reels in the browser: footage, text, animation, motion graphics, transitions, filters and music.')+CHAT('Describe the reel you want. AI writes the hook and script, then a Reels project is made.')+body;
+    },
+    footage(){
+      const cats = ['All types','Talking','B-roll','Green screen','Photo','Other'];
+      const list = D.clips.map((c,i)=>[...c,i]).filter(([k,n]) => (D.fcat==='All types'||k===D.fcat) && n.toLowerCase().includes(D.fq.toLowerCase()));
+      return PH('Creative studio','Footage library','Drop raw clips and photos here. They are sorted by type automatically and you can search them later.',`<button class="pb" data-a="addclip">${ic('up')}Add footage</button>`)+
+      `<div class="cd mb"><input class="inp mb" data-in="fq" placeholder="Search by name, tag, outfit, place…" value="${esc(D.fq)}">${cats.map(c=>`<button class="chip ${D.fcat===c?'on':''}" data-a="fcat" data-v="${c}">${c} · ${c==='All types'?D.clips.length:D.clips.filter(x=>x[0]===c).length}</button>`).join('')}<div class="fa">Sorted on this device from the sound and colours of the clip.</div></div>
+      <div class="cd">${list.length ? `<div class="fg">${list.map(([k,n,i])=>`<div class="clip" style="background:linear-gradient(160deg,${hue(i)},transparent)"><b>${k}</b>${esc(n)}</div>`).join('')}</div>` : '<div class="empty">No footage found.</div>'}</div>`;
+    },
+    design(){
+      const body = !D.design ? `<div class="cd"><div class="empty">No designs yet.<div class="acts"><button class="pb" data-a="newdes" data-v="Carousel">${ic('car')}Carousel</button><button class="gb" data-a="newdes" data-v="Single post">${ic('img')}Single post</button></div></div></div>` :
+      `<div class="cd ed" style="grid-template-columns:260px 1fr"><div><div class="ct">${ic(D.design==='Carousel'?'car':'img')}${D.design}</div><label class="lbl">Headline</label><input class="inp mb" data-in="dtext" value="${esc(D.dtext)}" maxlength="60"><div class="lbl">Font style</div><div class="mb">${['Clean','Serif','Bold'].map(f=>`<button class="chip ${D.dfont===f?'on':''}" data-a="dfont" data-v="${f}">${f}</button>`).join('')}</div><div class="lbl">Colours follow your brand palette.</div></div>
+        <div><div class="slides">${(D.design==='Carousel'?[D.dtext,'1. Plan<br>2. Create<br>3. Post','Save this for later ✦']:[D.dtext]).map((t,i)=>`<div class="slide f-${D.dfont} ${D.slide===i||D.design!=='Carousel'?'on':''}">${i===0?esc(t):t}</div>`).join('')}</div>
+        ${D.design==='Carousel'?`<div style="display:flex;gap:8px;margin-top:14px;align-items:center"><button class="ib" data-a="sl" data-d="-1">${ic('l')}</button><button class="ib" data-a="sl" data-d="1">${ic('r')}</button><span class="fa">Slide ${D.slide+1} of 3</span></div>`:''}</div></div>`;
+      return PH('Creative studio','Single post &amp; carousel designer','Design single posts or carousels with adjustable fonts, colours and styles.')+CHAT('Describe the carousel you want. AI writes the content, then the design is made.')+body;
+    },
+    trending(){
+      const T = TRN;
+      return PH('Creative studio','Trending Lab','Enter your niche and topics, then collect trending content as references for your own ideas.')+CHAT('Type your niche or topic, e.g. teen skincare. AI finds trending formats.','Research with AI')+
+      `<div class="gr g2 mb"><div class="cd"><div class="ct">${ic('compass')}Niche &amp; topics</div><div class="fld"><label class="lbl">Niche</label><input class="inp" placeholder="e.g. teen skincare, parenting, home cooking"></div><div class="fld"><label class="lbl">Keywords / topics</label><input class="inp"></div><div class="lbl">Formats that work in most niches</div>${T.map((x,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ln)"><div><div>${x[0]}</div><div class="fa">${x[1]}</div></div><button class="chip ${D.saved.has(i)?'on':''}" data-a="tsave" data-i="${i}">${D.saved.has(i)?'✓ Saved':'+ Idea bank'}</button></div>`).join('')}</div>
+      <form class="cd" data-f="ref"><div class="ct">${ic('plus')}Save a reference</div><div class="fld"><label class="lbl">Link</label><input class="inp" name="u" placeholder="https://www.instagram.com/reel/…"></div><div class="fld"><label class="lbl">Title / what it is</label><input class="inp" name="t" required></div><div class="gr g2"><div class="fld"><label class="lbl">Views</label><input class="inp" name="v"></div><div class="fld"><label class="lbl">Format</label><select class="inp" name="f"><option>Reels</option><option>Carousel</option><option>Video</option></select></div></div><div class="fld"><label class="lbl">Hook pattern / why it works</label><textarea class="inp" name="w" rows="2"></textarea></div><button class="pb" style="width:100%;justify-content:center">✓ Save to board</button></form></div>
+      ${D.refs.length ? `<div class="gr g3">${D.refs.map(r=>`<div class="cd lift"><span class="tag">${esc(r.f)}</span><div style="margin:6px 0">${esc(r.t)}</div><div class="fa">${esc(r.v||'—')} views</div><p class="mu" style="font-size:13px">${esc(r.w)}</p></div>`).join('')}</div>` : ''}`;
+    },
+    analytics(){
+      const d = D.data, mx = Math.max(...d), W = 600, H = 170, pts = d.map((v,i)=>[20+i*(W-40)/(d.length-1), H-20-(v/mx)*(H-40)]);
+      const line = pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+      const tot = d.reduce((a,b)=>a+b,0), pm = Math.max(...D.plats.map(p=>p[1]));
+      return PH('Analytics','Analytics','Log post performance by hand to see simple trends. Sample numbers in this demo.',`<button class="pb" data-a="addentry">${ic('plus')}Add entry</button>`)+
+      `<div class="cd mb"><div class="ct">${ic('link')}Linked accounts<span class="r">Edit links</span></div><div class="empty" style="padding:14px">No links yet. Add them in Profile grid.</div><div class="fa" style="margin-top:8px">Numbers are entered by you. Automatic syncing needs each platform's own API and a server.</div></div>
+      <div class="gr g4 mb">${[['eye','Total views',tot.toLocaleString('en'),d.length+' data entries'],['spark','Average engagement','12.2%','likes + comments + saves + shares'],['star','Latest followers','2,588','+80'],['file','Data entries',d.length,'this month']].map(([i,l,n,s])=>`<div class="cd lift"><div class="ct" style="font-size:12px;color:var(--mu)">${ic(i)}${l}</div><div class="big">${n}</div><div class="fa">${s}</div></div>`).join('')}</div>
+      <div class="gr" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)"><div class="cd"><div class="ct">${ic('chart')}Views trend</div><svg class="chart" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><defs><linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".35"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs>${[0,1,2,3].map(i=>`<line x1="20" x2="${W-20}" y1="${20+i*43}" y2="${20+i*43}"/>`).join('')}<path class="a" d="${line} L${pts.at(-1)[0]} ${H-20} L20 ${H-20}z"/><path class="l" d="${line}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('')}</svg></div>
+      <div class="cd"><div class="ct">${ic('eye')}Views by platform</div>${D.plats.map(([n,v])=>`<div class="pl"><span style="text-align:left;color:var(--tx)">${n}</span><i style="width:${v/pm*100}%"></i><span>${v.toLocaleString('en')}</span></div>`).join('')}</div></div>`;
+    },
+    countdown(){
+      const L = D.launches.slice().sort((a,b)=>a.d-b.d), n = L.find(l => l.d > new Date()) || L[0];
+      return PH('Countdown','Countdown','Track big days: product drops, classes, collaborations or campaigns.')+
+      `<div class="cd mb"><div class="fa" style="letter-spacing:.16em">NEXT LAUNCH</div><div style="font-size:22px;margin:4px 0">${esc(n.n)}</div><div class="fa">${n.d.toLocaleString('en',{weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'})} · Start the teasers 7 days before.</div><div class="cdg" data-cd="${n.d.getTime()}"></div></div>
+      <div class="gr g2"><form class="cd" data-f="launch"><div class="ct">${ic('plus')}Add launch</div><div class="fld"><label class="lbl">Launch name</label><input class="inp" name="n" required></div><div class="gr g2"><div class="fld"><label class="lbl">Date</label><input class="inp" type="date" name="d" required></div><div class="fld"><label class="lbl">Time</label><input class="inp" type="time" name="t" value="19:00"></div></div><button class="pb" style="width:100%;justify-content:center">${ic('rocket')}Add launch</button></form>
+      <div class="cd"><div class="ct">${ic('clock')}Countdown</div>${L.map(l=>`<div class="kc" style="display:flex;justify-content:space-between;align-items:center"><div><div class="t">${esc(l.n)}</div><div class="m" style="margin:0">${l.d.toLocaleString('en',{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'})}</div></div><span class="tag">${Math.max(0,Math.ceil((l.d-new Date())/864e5))} days</span></div>`).join('')}</div></div>`;
+    },
+    hashtags(){
+      return PH('Hashtags','Hashtags','Save hashtag sets per topic and copy them in one tap.')+
+      `<div class="gr" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)"><form class="cd" data-f="set" style="align-self:start"><div class="ct">${ic('plus')}Save set</div><div class="fld"><label class="lbl">Set name</label><input class="inp" name="n" required></div><div class="fld"><label class="lbl">Hashtags (separate with space, comma or new line)</label><textarea class="inp" name="t" rows="4" required></textarea></div><button class="pb" style="width:100%;justify-content:center">${ic('hash')}Save set</button></form>
+      <div>${D.sets.map((s,i)=>`<div class="cd mb lift"><div class="ct">${ic('hash')}${esc(s.n)}<span class="r">${s.t.length}/30</span></div><div class="mb">${s.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><button class="tb" data-a="copyset" data-i="${i}">${ic('copy')}Copy all</button><button class="tb" data-a="delset" data-i="${i}" style="float:right">${ic('trash')}</button></div>`).join('')}</div></div>`;
+    },
+    brain(){
+      const vals = Object.values(D.brain), pct = Math.round(vals.reduce((a,b)=>a+b,0)/vals.length*100);
+      const xs = [20,40,60,80,105,130,155,185,205,225,245], gx = [50,130,215];
+      const gOf = k => k<=4?0:k<=7?1:2;
+      const tree = `<svg class="tree" viewBox="0 0 265 200" style="width:100%;height:210px">${xs.map((x,i)=>{const k=i+1,on=D.brain[k]>0;return `<path class="${on?'on':''}" d="M${gx[gOf(k)]} 95 Q${(x+gx[gOf(k)])/2} 50 ${x} 30"/>`}).join('')}${gx.map(x=>`<path class="${pct>0?'on':''}" d="M132 150 Q${(x+132)/2} 120 ${x} 95"/>`).join('')}${xs.map((x,i)=>`<circle class="${D.brain[i+1]>0?'on':''}" cx="${x}" cy="30" r="7"/><text x="${x}" y="30" style="fill:${D.brain[i+1]>0?'var(--onac)':''}">${i+1}</text>`).join('')}${gx.map(x=>`<circle cx="${x}" cy="95" r="6"/>`).join('')}<circle class="on" cx="132" cy="150" r="10"/></svg>`;
+      const cur = BS.flatMap(g=>g[1]).find(s=>s[0]===D.bsec);
+      return PH('Brand','My Brand Brain','Everything Claude knows about you. Every script, reel and caption reads this first.',`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="tb" data-a="ctx">${ic('copy')}Copy as AI context</button><button class="pb" data-a="teach">${ic('spark')}Teach Claude</button></div>`)+
+      `<div class="gr mb" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)"><div class="cd" style="text-align:center">${tree}<div style="font-weight:200;font-size:30px;line-height:1">${pct}%</div><div class="fa">known</div><div style="margin-top:6px">${esc(D.brand)}</div></div>
+      <div class="cd"><div class="ct">${ic('spark')}Teach Claude</div><form class="chat" data-f="teach" style="margin-bottom:10px"><textarea name="q" placeholder="Tell Claude something new about you…"></textarea><div class="row"><span class="fa" style="display:inline-flex;gap:6px;align-items:center">${ic('brain')}${cur[1]}</span><span class="sp"></span><button type="button" class="ib" data-a="mic">${ic('mic')}</button><button class="ib go">${ic('send')}</button></div></form><div class="fa" style="display:flex;gap:6px;align-items:center">${ic('spark')}Used by the AI hook &amp; script writer and the AI prompts you copy.</div></div></div>
+      <div class="gr g3">${BS.map(([g,secs])=>`<div class="cd"><div class="grpt">${g}</div>${secs.map(([k,n,s])=>`<button class="sec ${D.bsec===k?'on':''}" data-a="bsec" data-k="${k}"><span class="nb">${k}</span><span class="bx">${n}<small>${s}</small><div class="pr"><i style="width:${D.brain[k]*100}%"></i></div></span><span class="pc">${Math.round(D.brain[k]*100)}%</span></button>`).join('')}</div>`).join('')}</div>`;
+    },
+    settings(){
+      const PALS = [['pink','by.umimiftahh',['#09090b','#f3b9c9','#ff6fae','#f5eef1']],['champagne','Champagne',['#09090b','#f2cf9a','#ffb35c','#f5eef1']],['sage','Sage',['#09090b','#a9dcb8','#5fe39a','#f5eef1']],['ocean','Ocean',['#09090b','#9cc9f5','#4aa8ff','#f5eef1']],['lavender','Lavender',['#09090b','#cbb6f7','#a77bff','#f5eef1']],['porcelain','Porcelain',['#f6f2f3','#e57fa3','#e0457e','#1d171a']]];
+      const F = [['Outfit',"'Outfit',sans-serif"],['Serif',"Georgia,serif"],['System','system-ui,sans-serif'],['Rounded',"'Trebuchet MS',sans-serif"]];
+      return PH('Brand settings','Brand settings','Change your brand identity. Every change shows instantly across the dashboard.',`<button class="tb" data-a="restore">${ic('clock')}Restore default brand</button>`)+
+      `<div class="gr g2 mb"><div class="cd"><div class="ct">${ic('star')}Identity</div><div class="fld"><label class="lbl">Brand name</label><input class="inp" data-in="brand" value="${esc(D.brand)}"></div><div class="fld"><label class="lbl">Tagline</label><input class="inp" data-in="tagline" value="${esc(D.tagline)}"></div><div class="fld"><label class="lbl">Name for greeting</label><input class="inp" data-in="name" value="${esc(D.name)}"></div><div style="display:flex;gap:12px;align-items:center"><div class="a-av">${esc(D.brand[0]||'T')}</div><button class="gb" data-a="photo">${ic('up')}Upload logo</button></div></div>
+      <div class="cd"><div class="ct">${ic('palette')}Colour palette</div><div class="pals">${PALS.map(([k,n,c])=>`<button class="pal ${D.pal===k?'on':''}" data-a="pal" data-v="${k}"><div class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</div>${n}</button>`).join('')}</div></div></div>
+      <div class="gr g2"><div class="cd"><div class="ct">${ic('pen')}Font style</div><div class="fonts">${F.map(([n,f])=>`<button class="${D.font===n?'on':''}" data-a="font" data-v="${n}" style="font-family:${f}"><b>Aa Bb</b><small>${n}</small></button>`).join('')}</div></div>
+      <div class="cd"><div class="ct">${ic('compass')}Language</div><select class="inp" data-a="lang"><option>English</option><option>Bahasa Indonesia</option><option>العربية</option><option>Bahasa Melayu</option><option>Türkçe</option><option>Français</option><option>اردو</option><option>বাংলা</option><option>中文</option><option>Deutsch</option><option>Español</option><option>Português</option></select><div class="fa" style="margin-top:8px">The full Lab runs in 12 languages. This demo stays in English.</div></div></div>`;
+    },
+    subscription(){
+      return PH('Brand','Subscription','Your plan and your monthly member code.')+
+      `<div class="cd mb" style="max-width:640px"><div class="ct">${ic('lock')}Member code<span class="r" style="color:var(--ac)">● Active</span></div><input class="inp mb" data-in="code" value="${esc(D.code)}" placeholder="Paste the code from the members area" style="font-family:ui-monospace,monospace"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pb" data-a="unlock">✓ Unlock</button><button class="tb" data-a="members">${ic('compass')}Open members area</button><button class="tb" data-a="export">${ic('up')}Export backup (JSON)</button></div></div>
+      <div class="cd" style="max-width:640px"><div class="ct">${ic('bulb')}How it works</div><p class="mu" style="font-size:13px">Each month a new member code is posted in the members-only area of the store. Paste it here once a month. If you cancel, the dashboard keeps working until your current code ends, and your data stays yours to export.</p><p class="mu" style="font-size:13px;margin-top:8px">Annual members use the same monthly member code from the members area.</p></div>`;
+    },
+    license(){
+      const S = [['Grant of license','You may use The Creator Lab for your own content and business while your plan is active.'],['Plans and billing','Monthly or annual plans are charged in advance through the store.'],['Cancellation','Cancel any time. Access continues until the end of the period you paid for.'],['Your data','Your content is stored on your own device. You can export it at any time.'],['Restrictions','You may not resell, share or redistribute the Lab.']];
+      return PH('Legal','License Agreement','Terms of use for The Creator Lab by.umimiftahh: monthly or annual subscription.')+
+      `<div class="cd lic" style="max-width:760px"><div class="fa" style="letter-spacing:.16em">SINGLE-USER LICENSE · MONTHLY OR ANNUAL SUBSCRIPTION</div><div style="font-size:20px;margin:6px 0 8px">The Creator Lab</div><p class="mu" style="padding:0;font-size:13px">A short summary for this demo. The full license is inside the Lab.</p>${S.map(([h,p],i)=>`<h6><span>0${i+1}</span>${h}</h6><p>${p}</p>`).join('')}</div>`;
+    },
+  };
+
+  function nav(){
+    const cnt = {ideas:D.ideas.length, briefs:C.filter(c=>c.s>=1&&c.s<=3).length};
+    $('#anav').innerHTML = NAV.map(([g, items]) => `<div class="a-grp">${g}</div>` + items.map(([id, l, i]) => `<button data-go="${id}" class="${D.r===id?'on':''}">${ic(i)}<span>${l}</span>${cnt[id]!=null?`<span class="cnt">${cnt[id]}</span>`:''}</button>`).join('')).join('');
+    $('#a-name').textContent = D.brand; $('#a-tag').textContent = D.tagline; $('#a-av').textContent = (D.brand[0]||'T').toUpperCase();
+  }
+  function render(keepScroll){
+    const f = document.activeElement, key = f && view.contains(f) && f.dataset ? f.dataset.in : null, pos = key && f.selectionStart;
+    const st = $('#amain').scrollTop;
+    nav(); view.innerHTML = V[D.r](); live();
+    $('#amain').scrollTop = keepScroll ? st : 0;
+    const url = $('#url'); if (url) url.textContent = 'thecreatorlab · ' + NAV.flatMap(g=>g[1]).find(x=>x[0]===D.r)[1].toLowerCase();
+    if (key){ const n = view.querySelector(`[data-in="${key}"]`); if (n){ n.focus(); try { n.setSelectionRange(pos, pos); } catch(e){} } }
+  }
+  const go = r => { D.r = r; D.chatOut = ''; app.classList.remove('menu'); render(false); };
+  const re = () => render(true);
+  function live(){
+    tmr.forEach(clearInterval); tmr = [];
+    const tick = () => { const n = new Date();
+      view.querySelectorAll('[data-clock]').forEach(e => e.textContent = n.toLocaleTimeString('en-GB'));
+      const ring = view.querySelector('[data-ring]'); if (ring) ring.style.strokeDashoffset = 490 * (1 - n.getSeconds()/60);
+      const cd = view.querySelector('[data-cd]'); if (cd){ let s = Math.max(0, (+cd.dataset.cd - n)/1000|0);
+        cd.innerHTML = [[86400,'days'],[3600,'hours'],[60,'min'],[1,'sec']].map(([u,l]) => { const v = s/u|0; s -= v*u; return `<div><b>${String(v).padStart(2,'0')}</b>${l}</div>`; }).join(''); }
+      if (D.play && D.reel && D.reel.hl){ const w = view.querySelectorAll('.cap span'); w.forEach((x,i) => x.classList.toggle('on', i === (n.getSeconds() % w.length))); } };
+    tick(); tmr.push(setInterval(tick, 1000));
+  }
+  const sample = q => { const t = esc(q.trim() || 'morning routine'); return `<b>Title</b>${t[0].toUpperCase()+t.slice(1)}: the simple version<b>Hooks</b><ol><li>Nobody talks about this part of ${t}.</li><li>I changed one thing about ${t} and it stuck.</li><li>3 rules for ${t} I actually follow.</li></ol><b>Script</b>Open on the result. Name the problem in one line. Give 3 quick steps. End with: save this for later.<b>Caption</b>Your ${t}, but simpler. Which step are you trying first?<div class="fa" style="margin-top:10px">Demo sample. Saved to Scripts and a brief in the full Lab.</div>`; };
+  const addContent = (t, s=0, day=TODAY) => { const c = {id:++uid,t,pl:'Instagram',f:'Reels',s,day,rec:false,hook:`The honest version of "${t.toLowerCase()}".`,script:'Hook: say the result first.\nPoint 1: the problem in one line.\nPoint 2: what you do instead.\nCTA: save this for later.'}; C.push(c); if (D.grid) D.grid.unshift(c.id); return c; };
+
+  view.addEventListener('submit', e => { e.preventDefault(); const f = e.target, k = f.dataset.f, q = f.q ? f.q.value.trim() : '';
+    if (k === 'chat'){ if (D.r === 'home' && D.mode === 'idea'){ if (!q) return; D.ideas.unshift({tag:'Idea',pl:'Instagram',d:dd(TODAY),t:q}); toast('Saved to Idea bank'); re(); return; }
+      D.chatOut = sample(q); if (q) { const c = addContent(q[0].toUpperCase()+q.slice(1), 1); D.sel = c.id; D.bsel = c.id; }
+      if (D.r === 'reels'){ D.reel = D.reel || newReel(); D.reel.txt = (q || 'Morning routine').slice(0,60); }
+      if (D.r === 'design'){ D.design = 'Carousel'; D.dtext = (q || D.dtext).slice(0,60); }
+      re(); return; }
+    if (k === 'idea'){ if (!f.t.value.trim()) return; D.ideas.unshift({tag:f.tag.value||'Idea',pl:f.pl.value,d:dd(TODAY),t:f.t.value.trim()}); toast('Idea saved'); re(); }
+    if (k === 'ref'){ D.refs.unshift({t:f.t.value,v:f.v.value,f:f.f.value,w:f.w.value}); toast('Saved to board'); re(); }
+    if (k === 'launch'){ const [h,m] = (f.t.value||'19:00').split(':'); const d = new Date(f.d.value); d.setHours(+h, +m); D.launches.push({n:f.n.value,d}); toast('Launch added'); re(); }
+    if (k === 'set'){ D.sets.unshift({n:f.n.value,t:f.t.value.split(/[\s,]+/).filter(Boolean).map(x=>x[0]==='#'?x:'#'+x).slice(0,30)}); toast('Set saved'); re(); }
+    if (k === 'teach'){ if (!q) return; D.brain[D.bsec] = Math.min(1, D.brain[D.bsec] + .5); toast('Claude learned something new'); re(); }
+  });
+  view.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && e.target.matches('.chat textarea')){ e.preventDefault(); e.target.form.requestSubmit(); } });
+  view.addEventListener('input', e => { const t = e.target, k = t.dataset.in; if (!k) return;
+    const s = C.find(c => c.id === D.sel);
+    if (k === 'hook'){ s.hook = t.value; const w = view.querySelector('[data-wc]'); if (w) w.textContent = words(t.value) + ' words'; return; }
+    if (k === 'script'){ s.script = t.value; return; }
+    if (k === 'rtxt'){ D.reel.txt = t.value; re(); return; }
+    if (k === 'dtext'){ D.dtext = t.value; re(); return; }
+    if (k === 'fq'){ D.fq = t.value; re(); return; }
+    if (k === 'code'){ D.code = t.value; return; }
+    if (['brand','tagline','name'].includes(k)){ D[k] = t.value; nav(); return; }
+  });
+  view.addEventListener('change', e => { if (e.target.dataset.a === 'lang' && e.target.selectedIndex) { toast('The full Lab switches all text to this language'); e.target.selectedIndex = 0; } });
+  const newReel = () => ({name:'Reel · ' + (C.find(c=>c.id===D.sel)||C[0]).t.slice(0,28), txt:'3 tips for better lighting', clips:['Hook','Tip 1','Tip 2','Tip 3','CTA'], hl:true, versions:null});
+  app.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]'); if (g && app.contains(g)) { go(g.dataset.go); return; }
+    const b = e.target.closest('[data-a]'); if (!b || !app.contains(b) || b.tagName === 'SELECT') return;
+    const a = b.dataset.a, id = +b.dataset.id, i = +b.dataset.i, v = b.dataset.v, c = C.find(x => x.id === id);
+    switch (a){
+      case 'menu': app.classList.toggle('menu'); return;
+      case 'mode': D.mode = v; break;
+      case 'mic': D.rec = !D.rec; toast(D.rec ? 'Listening… (voice input works in the full Lab)' : 'Stopped'); b.classList.toggle('rec', D.rec); return;
+      case 'newc': { const n = addContent('New content ' + (uid-10)); D.sel = n.id; toast('New content added to Status'); break; }
+      case 'newday': addContent('New post for ' + dd(D.cal), 0, D.cal); toast('Added to ' + dd(D.cal)); break;
+      case 'photo': toast('In the Lab you can drop your own photo here'); return;
+      case 'cday': D.cal = +b.dataset.d; break;
+      case 'mv': c.s = Math.max(0, Math.min(4, c.s + +b.dataset.d)); c.rec = c.s >= 3; break;
+      case 'dup': { const n = {...c, id:++uid, t:c.t + ' (copy)'}; C.push(n); toast('Duplicated'); break; }
+      case 'del': C.splice(C.indexOf(c), 1); if (D.sel === id) D.sel = C[0]?.id; toast('Deleted'); break;
+      case 'edit': D.sel = id; go('scripts'); return;
+      case 'filt': D.filt = v; break;
+      case 'pick': D.sel = id; D.aiOpen = false; break;
+      case 'recd': c.rec = !c.rec; e.stopPropagation(); break;
+      case 'style': toast('Your style: paste a video you love and the Lab learns its pacing'); return;
+      case 'aiw': D.aiOpen = !D.aiOpen; break;
+      case 'usehook': C.find(x=>x.id===D.sel).hook = v; break;
+      case 'delidea': D.ideas.splice(i, 1); break;
+      case 'bprompt': toast('Brief prompt ready to paste into Claude'); return;
+      case 'mkscript': { const n = addContent(D.ideas[i].t.slice(0, 60)); D.sel = n.id; go('scripts'); toast('Script created from your idea'); return; }
+      case 'bpick': D.bsel = id; break;
+      case 'trash': toast('Trash is empty'); return;
+      case 'unpub': D.unpub = !D.unpub; break;
+      case 'gtile': if (D.gsel == null) D.gsel = id; else { const A = D.grid.indexOf(D.gsel), B = D.grid.indexOf(id); [D.grid[A], D.grid[B]] = [D.grid[B], D.grid[A]]; D.gsel = null; } break;
+      case 'newreel': D.reel = newReel(); break;
+      case 'play': D.play = !D.play; break;
+      case 'hl': D.reel.hl = !D.reel.hl; break;
+      case 'subs': D.reel.txt = (C.find(x=>x.id===D.sel)||C[7]).hook.slice(0, 70); break;
+      case 'cut': if (D.reel.clips.length > 3) D.reel.clips = D.reel.clips.filter((x,j)=>j!==2); toast('Silences cut: 4.2 s removed (sample)'); break;
+      case 'hooks3': D.reel.versions = ['Stop: your lighting is the problem.','I fixed my lighting with one lamp.','3 lighting tips nobody told me.']; toast('3 hook versions made'); break;
+      case 'clip': D.clip = i; break;
+      case 'addclip': D.clips.unshift([['Talking','B-roll','Photo','Green screen'][uid%4], 'New clip ' + (++uid)]); toast('Clip added and sorted'); break;
+      case 'fcat': D.fcat = v; break;
+      case 'newdes': D.design = v; D.slide = 0; break;
+      case 'dfont': D.dfont = v; break;
+      case 'sl': D.slide = (D.slide + +b.dataset.d + 3) % 3; break;
+      case 'tsave': if (D.saved.has(i)) D.saved.delete(i); else { D.saved.add(i); D.ideas.unshift({tag:'Trending',pl:'Instagram',d:dd(TODAY),t:'Try the format: ' + TRN[i][0]}); toast('Added to Idea bank'); } break;
+      case 'addentry': D.data.push(Math.round(2500 + Math.random()*3000)); if (D.data.length > 12) D.data.shift(); toast('Entry added'); break;
+      case 'copyset': toast(D.sets[i].t.length + ' hashtags copied'); return;
+      case 'delset': D.sets.splice(i, 1); break;
+      case 'bsec': D.bsec = +b.dataset.k; break;
+      case 'teach': { const t = view.querySelector('[data-f="teach"] textarea'); t && t.focus(); return; }
+      case 'ctx': toast('Brand Brain copied as AI context'); return;
+      case 'pal': D.pal = v; app.dataset.pal = v === 'pink' ? '' : v; break;
+      case 'font': D.font = v; app.style.fontFamily = {Outfit:"'Outfit',sans-serif",Serif:'Georgia,serif',System:'system-ui,sans-serif',Rounded:"'Trebuchet MS',sans-serif"}[v]; break;
+      case 'restore': D.pal = 'pink'; app.dataset.pal = ''; D.font = 'Outfit'; app.style.fontFamily = ''; D.brand = 'The Creator Lab'; D.tagline = 'by.umimiftahh'; D.name = 'Creator'; toast('Default brand restored'); break;
+      case 'unlock': toast(D.code ? 'In the real Lab, your monthly code unlocks here' : 'Paste a member code first'); return;
+      case 'members': toast('Opens your store members area'); return;
+      case 'export': toast('In the Lab this downloads all your data as JSON'); return;
+      default: return;
+    }
+    re();
+  });
+
+  // Glitter band, drawn fresh: soft dots drifting along a diagonal. Pauses when the demo is off screen.
+  const cv = $('#aglit'), x = cv.getContext('2d'); let pts = [], vis = false, W2 = 0, H2 = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sz(){ const r = app.getBoundingClientRect(); W2 = r.width; H2 = r.height; cv.width = W2; cv.height = H2;
+    pts = Array.from({length: Math.round(W2*H2/2600)}, () => { const t = Math.random(); return {t, o:(Math.random()-.5)*(Math.random()*.35), r:Math.random()*1.6+.3, s:Math.random()*.0006+.0002, p:Math.random()*6.3}; }); }
+  function draw(){ x.clearRect(0,0,W2,H2);
+    const ac = getComputedStyle(app).getPropertyValue('--ac').trim() || '#f3b9c9';
+    for (const q of pts){ q.t += q.s; if (q.t > 1) q.t = 0; q.p += .03;
+      const px = q.t*W2*1.1 - W2*.05 + q.o*H2*.6, py = H2 - q.t*H2*.95 + q.o*H2*.9;
+      x.globalAlpha = (.15 + .5*Math.abs(Math.sin(q.p))) * (1 - Math.abs(q.o)*2); x.fillStyle = q.r > 1.4 ? '#fff' : ac;
+      x.beginPath(); x.arc(px, py, q.r, 0, 6.29); x.fill(); }
+    if (vis && !still) requestAnimationFrame(draw); }
+  new IntersectionObserver(es => { const was = vis; vis = es[0].isIntersecting; if (vis && !was) draw(); }).observe(app);
+  addEventListener('resize', () => { sz(); if (still) draw(); });
+  sz(); render(false); if (still) draw();
+})();
+
+// Fairy-tale sky: twinkling stars + slow drifting fairy dust. Paused when the tab is hidden; static with reduced motion.
+(() => {
+  const c = document.getElementById('sky'), x = c.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, stars = [], dust = [], dpr = Math.min(devicePixelRatio || 1, 2);
+  const cols = ['235,203,216','201,182,242','181,230,238','236,217,176','255,255,255'];
+  function size(){ W = innerWidth; H = innerHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+    const n = Math.round(W*H/5200);
+    stars = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.2+.2, p:Math.random()*6.28, s:Math.random()*.02+.005}));
+    dust = Array.from({length:Math.round(n/6)}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.8+.6, vy:Math.random()*.25+.05, vx:(Math.random()-.5)*.15, c:cols[Math.random()*cols.length|0], p:Math.random()*6.28}));
+  }
+  function frame(){
+    x.clearRect(0,0,W,H);
+    for (const s of stars){ s.p += s.s; x.globalAlpha = .25 + .55*Math.abs(Math.sin(s.p)); x.fillStyle = '#fff'; x.beginPath(); x.arc(s.x,s.y,s.r,0,6.28); x.fill(); }
+    for (const d of dust){ d.y -= d.vy; d.x += d.vx + Math.sin(d.p += .01)*.15; if (d.y < -10){ d.y = H+10; d.x = Math.random()*W; }
+      const a = .35 + .45*Math.abs(Math.sin(d.p*2));
+      const g = x.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r*4); g.addColorStop(0,`rgba(${d.c},${a})`); g.addColorStop(1,`rgba(${d.c},0)`);
+      x.globalAlpha = 1; x.fillStyle = g; x.beginPath(); x.arc(d.x,d.y,d.r*4,0,6.28); x.fill(); }
+    x.globalAlpha = 1;
+    if (!still && !document.hidden) requestAnimationFrame(frame);
+  }
+  size(); frame();
+  addEventListener('resize', () => { size(); if (still) frame(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !still) requestAnimationFrame(frame); });
+})();
+</script>
+</body>
+</html>
